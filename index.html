@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自习室座位二维码生成器</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Animate.css 动画库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- 引入 Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="bg-gray-100 font-sans flex items-center justify-center min-h-screen">
+
+    <!-- 背景 -->
+    <div class="background-image"></div>
+
+    <!-- 主容器 -->
+    <main class="main-container bg-white bg-opacity-80 backdrop-blur-lg rounded-2xl shadow-xl p-8 max-w-lg w-full m-4 animate__animated animate__fadeInUp">
+        
+        <!-- 标题 -->
+        <header class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">✨ 自习室座位签到码 ✨</h1>
+            <p class="text-gray-500 mt-2">轻松生成你的专属座位二维码</p>
+        </header>
+
+        <!-- 自习室选择 -->
+        <div class="mb-4">
+            <label for="room-select" class="block text-lg font-medium text-gray-700 mb-2">🏫 选择自习室</label>
+            <select id="room-select" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-purple-400 focus:border-purple-400 transition">
+                <option value="" disabled selected>请先选择一个自习室...</option>
+                <option value="1">第 1 自习室</option>
+                <option value="2">第 2 自习室</option>
+                <option value="3">第 3 自习室</option>
+                <option value="4">第 4 自习室</option>
+                <option value="Y">研究生自习室</option>
+            </select>
+        </div>
+
+        <!-- 座位号选择 -->
+        <div class="mb-6">
+            <label for="seat-select" class="block text-lg font-medium text-gray-700 mb-2">🪑 选择座位号</label>
+            <select id="seat-select" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-purple-400 focus:border-purple-400 transition" disabled>
+                <option value="" disabled selected>请先选择自习室...</option>
+            </select>
+        </div>
+
+        <!-- 生成按钮 -->
+        <button id="generate-btn" class="w-full bg-purple-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-purple-600 active:scale-95 transition-transform duration-150 shadow-lg" disabled>
+            <i class="fas fa-qrcode mr-2"></i>生成二维码
+        </button>
+
+        <!-- 二维码显示区域 -->
+        <div id="qrcode-container" class="mt-8 text-center hidden animate__animated">
+            <div id="qrcode" class="mx-auto w-64 h-64 p-4 bg-white rounded-lg shadow-md"></div>
+            <p id="qrcode-text" class="mt-2 font-semibold text-gray-700 text-lg"></p>
+            <button id="download-btn" class="mt-4 bg-green-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-600 active:scale-95 transition-transform duration-150 shadow-lg">
+                <i class="fas fa-download mr-2"></i>保存到本地
+            </button>
+        </div>
+
+        <!-- 历史记录 -->
+        <div class="mt-10">
+            <h3 class="text-xl font-bold text-gray-700 mb-3 flex items-center"><i class="fas fa-history mr-2"></i>历史记录</h3>
+            <div id="history-list" class="space-y-2 max-h-40 overflow-y-auto pr-2">
+                <!-- 历史记录项会在这里动态生成 -->
+            </div>
+            <button id="clear-history-btn" class="text-sm text-gray-500 hover:text-red-500 mt-3 hidden">
+                <i class="fas fa-trash-alt mr-1"></i>清空历史记录
+            </button>
+        </div>
+    </main>
+
+    <!-- 欢迎教程弹窗 (Modal) -->
+    <div id="welcome-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 animate__animated animate__fadeIn">
+        <div class="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full animate__animated animate__zoomIn">
+            <h2 class="text-2xl font-bold text-center mb-4">欢迎使用自习室二维码生成器！🎉</h2>
+            <div class="text-gray-600 space-y-3">
+                <p>你好呀！这是一个简单的小工具，可以帮你快速生成自习室座位的签到二维码。</p>
+                <h4 class="font-semibold text-lg pt-2">使用教程：</h4>
+                <ol class="list-decimal list-inside space-y-2">
+                    <li>从下拉菜单中选择你所在的 **自习室**。</li>
+                    <li>接着选择你的 **座位号**。</li>
+                    <li>点击 **“生成二维码”** 按钮。</li>
+                </ol>
+                <h4 class="font-semibold text-lg pt-2">如何签到？</h4>
+                <p>二维码生成后，你有两种方式进行签到：</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li>📱 **直接扫描**：直接用学校的阅览室App扫描屏幕上的二维码即可。</li>
+                    <li>🖼️ **保存后扫描**：点击“保存到本地”，将二维码图片存到手机相册。然后在App中选择“从相册扫描图片”进行签到。</li>
+                </ul>
+            </div>
+            <button id="close-modal-btn" class="mt-6 w-full bg-purple-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-purple-600 transition">我明白啦！</button>
+        </div>
+    </div>
+
+    <!-- 引入 QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- 引入核心 JS -->
+    <script src="./assets/js/main.js"></script>
+</body>
+</html>
