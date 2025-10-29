@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const confirmClearModal = document.getElementById('confirm-clear-modal');
     const confirmClearBtn = document.getElementById('confirm-clear-btn');
     const cancelClearBtn = document.getElementById('cancel-clear-btn');
+    const footer = document.getElementById('footer');
 
     // 座位数据
     const seatData = {
@@ -194,6 +195,9 @@ document.addEventListener('DOMContentLoaded', function () {
         qrcodeContainer.classList.remove('hidden', 'animate__fadeOutDown');
         qrcodeContainer.classList.add('animate__fadeInUp');
 
+        // 显示页脚
+        footer.classList.remove('hidden');
+
         // 添加到历史记录
         addToHistory(qrCodeValue);
     }
@@ -223,6 +227,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (history.length === 0) {
             historyList.innerHTML = '<p class="text-gray-400 text-center">还没有生成记录哦~</p>';
             clearHistoryBtn.classList.add('hidden');
+            footer.classList.add('hidden'); // 清空历史记录时隐藏页脚
         } else {
             history.forEach(item => {
                 const li = document.createElement('div');
