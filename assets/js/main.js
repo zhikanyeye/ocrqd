@@ -11,6 +11,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const clearHistoryBtn = document.getElementById('clear-history-btn');
     const welcomeModal = document.getElementById('welcome-modal');
     const closeModalBtn = document.getElementById('close-modal-btn');
+    const qrModal = document.getElementById('qr-modal');
+    const qrModalContent = document.getElementById('qr-modal-content');
+    const confirmClearModal = document.getElementById('confirm-clear-modal');
+    const confirmClearBtn = document.getElementById('confirm-clear-btn');
+    const cancelClearBtn = document.getElementById('cancel-clear-btn');
 
     // 座位数据
     const seatData = {
@@ -36,6 +41,9 @@ document.addEventListener('DOMContentLoaded', function () {
     // 初始化时加载历史记录
     renderHistory();
 
+    // 初始化座位选择器样式
+    updateSeatSelectColor();
+
     // --- 事件监听 ---
 
     // 关闭欢迎弹窗
@@ -47,12 +55,33 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.setItem('hasVisited', 'true');
     });
 
+    // 点击二维码容器放大
+    qrcodeDiv.addEventListener('click', () => {
+        const canvas = qrcodeDiv.querySelector('canvas');
+        if (canvas) {
+            qrModalContent.src = canvas.toDataURL('image/png');
+            qrModal.classList.remove('hidden');
+            qrModal.classList.add('flex');
+        }
+    });
+
+    // 点击模态框本身或内容关闭
+    qrModal.addEventListener('click', () => {
+        qrModal.classList.replace('animate__fadeIn', 'animate__fadeOut');
+        qrModal.addEventListener('animationend', () => {
+            qrModal.classList.add('hidden');
+            qrModal.classList.remove('flex', 'animate__fadeOut');
+            qrModal.classList.add('animate__fadeIn'); // 为下次打开重置动画
+        }, { once: true });
+    });
+
     // 当自习室选择变化时
     roomSelect.addEventListener('change', () => {
         const selectedRoom = roomSelect.value;
         seatSelect.innerHTML = '<option value="" disabled selected>正在加载座位...</option>';
         seatSelect.disabled = true;
         generateBtn.disabled = true;
+        updateSeatSelectColor(); // 更新颜色
 
         if (selectedRoom && seatData[selectedRoom]) {
             const { count } = seatData[selectedRoom];
@@ -69,6 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
     
     // 当座位号选择变化时
     seatSelect.addEventListener('change', () => {
+        updateSeatSelectColor(); // 更新颜色
         if (roomSelect.value && seatSelect.value) {
             generateBtn.disabled = false;
         } else {
@@ -92,16 +122,47 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
     
-    // 点击清空历史记录按钮
+    // 点击清空历史记录按钮，显示确认模态框
     clearHistoryBtn.addEventListener('click', () => {
-        if (confirm('确定要清空所有历史记录吗？')) {
-            history = [];
-            saveHistory();
-            renderHistory();
-        }
+        confirmClearModal.classList.remove('hidden');
+        confirmClearModal.classList.add('flex');
+    });
+
+    // 确认清空
+    confirmClearBtn.addEventListener('click', () => {
+        history = [];
+        saveHistory();
+        renderHistory();
+        closeConfirmModal();
+    });
+
+    // 取消清空
+    cancelClearBtn.addEventListener('click', () => {
+        closeConfirmModal();
     });
 
     // --- 函数定义 ---
+
+    // 关闭确认模态框
+    function closeConfirmModal() {
+        confirmClearModal.classList.replace('animate__fadeIn', 'animate__fadeOut');
+        confirmClearModal.addEventListener('animationend', () => {
+            confirmClearModal.classList.add('hidden');
+            confirmClearModal.classList.remove('flex', 'animate__fadeOut');
+            confirmClearModal.classList.add('animate__fadeIn'); // 为下次打开重置动画
+        }, { once: true });
+    }
+
+    // 更新座位选择器颜色
+    function updateSeatSelectColor() {
+        if (seatSelect.value) {
+            seatSelect.classList.remove('seat-unselected');
+            seatSelect.classList.add('seat-selected');
+        } else {
+            seatSelect.classList.remove('seat-selected');
+            seatSelect.classList.add('seat-unselected');
+        }
+    }
 
     // 生成二维码
     function generateQRCode() {

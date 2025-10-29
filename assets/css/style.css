@@ -1,8 +1,17 @@
-/* 引入一个可爱的字体 */
-@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap');
-
 body {
     font-family: 'ZCOOL XiaoWei', sans-serif;
+}
+
+/* 二维码放大模态框 */
+.qr-modal {
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.qr-modal-content {
+    max-width: 90vw;
+    max-height: 90vh;
 }
 
 /* 可爱动漫风格的背景 */
@@ -70,4 +79,13 @@ body {
 .history-item:hover {
     background-color: #f3e8ff;
     transform: translateX(5px);
+}
+
+/* 座位选择器颜色状态 */
+.seat-unselected {
+    color: #10B981; /* 绿色 (Tailwind green-500) */
+}
+
+.seat-selected {
+    color: #EF4444; /* 红色 (Tailwind red-500) */
 }

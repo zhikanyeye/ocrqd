@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>自习室座位二维码生成器</title>
+    <title>自由自习</title>
+    <!-- 优化字体加载 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Animate.css 动画库 -->
@@ -23,8 +27,8 @@
         
         <!-- 标题 -->
         <header class="text-center mb-6">
-            <h1 class="text-3xl font-bold text-gray-800">✨ 自习室座位签到码 ✨</h1>
-            <p class="text-gray-500 mt-2">轻松生成你的专属座位二维码</p>
+            <h1 class="text-3xl font-bold text-gray-800">✨ 自由自习 ✨</h1>
+            <p class="text-gray-500 mt-2">轻松生成你的专属二维码</p>
         </header>
 
         <!-- 自习室选择 -->
@@ -55,7 +59,7 @@
 
         <!-- 二维码显示区域 -->
         <div id="qrcode-container" class="mt-8 text-center hidden animate__animated">
-            <div id="qrcode" class="mx-auto w-64 h-64 p-4 bg-white rounded-lg shadow-md"></div>
+            <div id="qrcode" class="mx-auto w-64 h-64 p-4 bg-white rounded-lg shadow-md cursor-pointer transition-transform hover:scale-105"></div>
             <p id="qrcode-text" class="mt-2 font-semibold text-gray-700 text-lg"></p>
             <button id="download-btn" class="mt-4 bg-green-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-600 active:scale-95 transition-transform duration-150 shadow-lg">
                 <i class="fas fa-download mr-2"></i>保存到本地
@@ -74,12 +78,24 @@
         </div>
     </main>
 
+    <!-- 页脚 -->
+    <footer class="text-center p-4 absolute bottom-0 w-full text-white">
+        <div class="flex justify-center items-center space-x-4">
+            <a href="https://github.com/zhikanyeye" target="_blank" rel="noopener noreferrer" class="hover:text-purple-300 transition-colors duration-300">
+                <i class="fab fa-github fa-2x"></i>
+            </a>
+            <a href="mailto:nanqing68@qq.com" class="hover:text-purple-300 transition-colors duration-300">
+                <i class="fas fa-envelope fa-2x"></i>
+            </a>
+        </div>
+    </footer>
+
     <!-- 欢迎教程弹窗 (Modal) -->
     <div id="welcome-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 animate__animated animate__fadeIn">
         <div class="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full animate__animated animate__zoomIn">
-            <h2 class="text-2xl font-bold text-center mb-4">欢迎使用自习室二维码生成器！🎉</h2>
+            <h2 class="text-2xl font-bold text-center mb-4">欢迎使用自由自习！🎉</h2>
             <div class="text-gray-600 space-y-3">
-                <p>你好呀！这是一个简单的小工具，可以帮你快速生成自习室座位的签到二维码。</p>
+                <p>你好呀！这是一个简单的小工具，可以帮你快速生成二维码。</p>
                 <h4 class="font-semibold text-lg pt-2">使用教程：</h4>
                 <ol class="list-decimal list-inside space-y-2">
                     <li>从下拉菜单中选择你所在的 **自习室**。</li>
@@ -95,6 +111,23 @@
             </div>
             <button id="close-modal-btn" class="mt-6 w-full bg-purple-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-purple-600 transition">我明白啦！</button>
         </div>
+    </div>
+
+    <!-- 清空历史记录确认模态框 -->
+    <div id="confirm-clear-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50 animate__animated animate__fadeIn">
+        <div class="bg-white rounded-2xl shadow-xl p-8 max-w-sm w-full animate__animated animate__zoomIn">
+            <h2 class="text-2xl font-bold text-center mb-4 text-red-500">⚠️ 确认操作</h2>
+            <p class="text-gray-600 text-center mb-6">您确定要清空所有历史记录吗？此操作不可撤销。</p>
+            <div class="flex justify-center space-x-4">
+                <button id="confirm-clear-btn" class="w-full bg-red-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-600 transition">确认清空</button>
+                <button id="cancel-clear-btn" class="w-full bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-400 transition">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 二维码放大显示模态框 -->
+    <div id="qr-modal" class="qr-modal fixed inset-0 hidden items-center justify-center p-4 z-50 animate__animated animate__fadeIn">
+        <img id="qr-modal-content" class="qr-modal-content rounded-lg shadow-xl" alt="放大的二维码">
     </div>
 
     <!-- 引入 QRCode.js -->
