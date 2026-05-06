@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '2': { prefix: '2', count: 288 },
         '3': { prefix: '3', count: 48 },
         '4': { prefix: '4', count: 48 },
+        '5': { prefix: '5', count: 202 },
         'Y': { prefix: 'Y', count: 100 }
     };
 
